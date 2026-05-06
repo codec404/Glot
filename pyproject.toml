@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "glot"
+version = "0.1.0"
+description = "LLM-guided codebase migration with test baselines and layer-wise scheduling"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Glot" }]
+dependencies = [
+    "typer>=0.12.3",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.2",
+    "rich>=13.7",
+    "pyyaml>=6.0.1",
+    "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+openai = ["openai>=1.30"]
+tree-sitter = ["tree-sitter>=0.21", "tree-sitter-python>=0.21.0"]
+dev = ["pytest>=8", "tree-sitter>=0.21", "tree-sitter-python>=0.21.0"]
+
+[project.scripts]
+glot = "glot.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["glot"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
